@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             label1 = new Label();
             txtName = new TextBox();
             txtGrade = new TextBox();
@@ -39,6 +40,9 @@
             lblName = new Label();
             lblSubject = new Label();
             lblGrade = new Label();
+            btnReports = new Button();
+            btnExportExce = new Button();
+            btnPDF = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -46,7 +50,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Century Gothic", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(33, 20);
+            label1.Location = new Point(35, 20);
             label1.Name = "label1";
             label1.Size = new Size(148, 27);
             label1.TabIndex = 0;
@@ -76,11 +80,12 @@
             // 
             // btnAdd
             // 
-            btnAdd.BackColor = Color.FromArgb(128, 128, 255);
+            btnAdd.BackColor = Color.FromArgb(192, 255, 192);
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Location = new Point(33, 394);
+            btnAdd.Font = new Font("Century Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAdd.Location = new Point(463, 55);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(137, 29);
+            btnAdd.Size = new Size(145, 29);
             btnAdd.TabIndex = 4;
             btnAdd.Text = "Add Student";
             btnAdd.UseVisualStyleBackColor = false;
@@ -88,11 +93,12 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.BackColor = Color.Fuchsia;
+            btnUpdate.BackColor = Color.FromArgb(192, 192, 255);
             btnUpdate.FlatStyle = FlatStyle.Flat;
-            btnUpdate.Location = new Point(185, 394);
+            btnUpdate.Font = new Font("Century Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdate.Location = new Point(463, 90);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(137, 29);
+            btnUpdate.Size = new Size(145, 29);
             btnUpdate.TabIndex = 5;
             btnUpdate.Text = "Update Grade";
             btnUpdate.UseVisualStyleBackColor = false;
@@ -100,11 +106,12 @@
             // 
             // btnDelete
             // 
-            btnDelete.BackColor = Color.FromArgb(255, 128, 128);
+            btnDelete.BackColor = Color.FromArgb(255, 192, 192);
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Location = new Point(471, 394);
+            btnDelete.Font = new Font("Century Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.Location = new Point(463, 125);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(137, 29);
+            btnDelete.Size = new Size(145, 29);
             btnDelete.TabIndex = 6;
             btnDelete.Text = "Delete Selected";
             btnDelete.UseVisualStyleBackColor = false;
@@ -112,11 +119,15 @@
             // 
             // dataGridView1
             // 
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.ActiveCaption;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(33, 176);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(575, 198);
@@ -154,11 +165,56 @@
             lblGrade.TabIndex = 10;
             lblGrade.Text = "Grade:";
             // 
+            // btnReports
+            // 
+            btnReports.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnReports.BackColor = Color.Transparent;
+            btnReports.BackgroundImage = (Image)resources.GetObject("btnReports.BackgroundImage");
+            btnReports.BackgroundImageLayout = ImageLayout.Stretch;
+            btnReports.FlatStyle = FlatStyle.Flat;
+            btnReports.Location = new Point(35, 388);
+            btnReports.Name = "btnReports";
+            btnReports.Size = new Size(53, 50);
+            btnReports.TabIndex = 11;
+            btnReports.UseVisualStyleBackColor = false;
+            btnReports.Click += btnReports_Click;
+            // 
+            // btnExportExce
+            // 
+            btnExportExce.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnExportExce.BackColor = Color.Transparent;
+            btnExportExce.BackgroundImage = (Image)resources.GetObject("btnExportExce.BackgroundImage");
+            btnExportExce.BackgroundImageLayout = ImageLayout.Stretch;
+            btnExportExce.FlatStyle = FlatStyle.Flat;
+            btnExportExce.Location = new Point(94, 388);
+            btnExportExce.Name = "btnExportExce";
+            btnExportExce.Size = new Size(53, 50);
+            btnExportExce.TabIndex = 12;
+            btnExportExce.UseVisualStyleBackColor = false;
+            btnExportExce.Click += btnExportExce_Click;
+            // 
+            // btnPDF
+            // 
+            btnPDF.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnPDF.BackColor = Color.Transparent;
+            btnPDF.BackgroundImage = (Image)resources.GetObject("btnPDF.BackgroundImage");
+            btnPDF.BackgroundImageLayout = ImageLayout.Stretch;
+            btnPDF.FlatStyle = FlatStyle.Flat;
+            btnPDF.Location = new Point(153, 388);
+            btnPDF.Name = "btnPDF";
+            btnPDF.Size = new Size(53, 50);
+            btnPDF.TabIndex = 13;
+            btnPDF.UseVisualStyleBackColor = false;
+            btnPDF.Click += btnPDF_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(647, 450);
+            Controls.Add(btnPDF);
+            Controls.Add(btnExportExce);
+            Controls.Add(btnReports);
             Controls.Add(lblGrade);
             Controls.Add(lblSubject);
             Controls.Add(lblName);
@@ -170,7 +226,11 @@
             Controls.Add(txtGrade);
             Controls.Add(txtName);
             Controls.Add(label1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "INFORMATION";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
@@ -191,5 +251,8 @@
         private Label lblName;
         private Label lblSubject;
         private Label lblGrade;
+        private Button btnReports;
+        private Button btnExportExce;
+        private Button btnPDF;
     }
 }
